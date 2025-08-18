@@ -8,6 +8,8 @@ import Home from "./pages/home";
 import ProductDetail from "./pages/product-detail";
 import Checkout from "./pages/checkout";
 import OrderConfirmation from "./pages/order-confirmation";
+import About from "./pages/about";
+import Contact from "./pages/contact";
 
 function Router() {
   return (
@@ -16,6 +18,8 @@ function Router() {
       <Route path="/product/:id" component={ProductDetail} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/order/:orderNumber" component={OrderConfirmation} />
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
   );

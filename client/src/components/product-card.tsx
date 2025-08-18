@@ -18,6 +18,53 @@ export default function ProductCard({ product }: ProductCardProps) {
     e.preventDefault(); // Prevent navigation when clicking add to cart
     e.stopPropagation();
     
+    // Add animation classes
+    const button = e.currentTarget as HTMLButtonElement;
+    const productCard = button.closest('[data-testid^="link-product-"]');
+    const cartButton = document.querySelector('.cart-button');
+    
+    if (productCard && cartButton) {
+      // Create a clone of the product image for animation
+      const productImg = productCard.querySelector('img');
+      if (productImg) {
+        const clone = productImg.cloneNode(true) as HTMLImageElement;
+        const rect = productImg.getBoundingClientRect();
+        const cartRect = cartButton.getBoundingClientRect();
+        
+        clone.style.position = 'fixed';
+        clone.style.top = rect.top + 'px';
+        clone.style.left = rect.left + 'px';
+        clone.style.width = rect.width + 'px';
+        clone.style.height = rect.height + 'px';
+        clone.style.zIndex = '9999';
+        clone.style.pointerEvents = 'none';
+        clone.style.borderRadius = '8px';
+        clone.classList.add('product-jump');
+        
+        document.body.appendChild(clone);
+        
+        // Remove clone after animation
+        setTimeout(() => {
+          document.body.removeChild(clone);
+        }, 800);
+      }
+      
+      // Animate cart button
+      cartButton.classList.add('cart-animation');
+      setTimeout(() => {
+        cartButton.classList.remove('cart-animation');
+      }, 600);
+      
+      // Animate cart badge
+      const cartBadge = cartButton.querySelector('.cart-badge');
+      if (cartBadge) {
+        cartBadge.classList.add('cart-animation');
+        setTimeout(() => {
+          cartBadge.classList.remove('cart-animation');
+        }, 600);
+      }
+    }
+    
     addToCart(product.id, 1);
     toast({
       title: "Added to cart",
@@ -113,7 +160,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.stockQuantity > 0 ? (
               <Button
                 size="sm"
-                className="bg-primary hover:bg-blue-700 text-white transition-colors"
+                className="btn-primary"
                 onClick={handleAddToCart}
                 data-testid={`button-add-cart-${product.id}`}
               >
